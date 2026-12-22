@@ -1,0 +1,26 @@
+# Raw and cleaned data are rebuilt locally (see README)
+data/raw/
+data/*.csv
+eda_output.md
+
+# R / Shiny
+.Rhistory
+.RData
+.Rproj.user/
+rsconnect/
+
+# Node
+node_modules/
+
+# LaTeX build files
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

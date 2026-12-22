@@ -1,0 +1,12 @@
+{
+  "name": "lost-in-the-flood-deck",
+  "private": true,
+  "description": "Builds the slide deck for the Lost in the Flood dashboard",
+  "scripts": {
+    "build": "node build_deck.js"
+  },
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "pptxgenjs": "^4.0.1"
+  }
+}

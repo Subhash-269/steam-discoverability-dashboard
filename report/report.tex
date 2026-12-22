@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage[authoryear]{natbib}
+\usepackage{parskip}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+
+\graphicspath{{../docs/screenshots/}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+% Never split a paragraph across pages: no carried-over text at the top of a new page
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\interlinepenalty=10000
+\raggedbottom
+
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+\onehalfspacing
+
+
+\title{\vspace{-3em}Lost in the Flood: Who Gets Noticed on Steam?}
+\author{
+    Venkat Neelraj Nitta
+}
+\date{December 13, 2026\vspace{-1.5em}}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+Steam is the largest store for PC games, and anyone can publish on it. This report presents an R Shiny dashboard, \textit{Lost in the Flood}, that uses Steam's catalog to ask which games get noticed when more than 20,000 are released in a year. The dashboard code, data pipeline, and screenshots are available in the project repository.
+
+\section{Dataset Description}
+
+The \textit{Steam Games Dataset} \citep{fronkon2026} is published on Kaggle under an MIT license. It is scraped from the Steam Store API and SteamSpy, and the snapshot used here was downloaded on 13 December 2026. It lists 155,369 games in 46 columns, including release date, price, user reviews, estimated owners, languages, platforms, genres, player tags, developer, and whether the developer disclosed using generative AI.
+
+In Python, I removed 8,145 playtests, 1,784 software and video entries, entries with no genre, and 28 releases before 2006, leaving 145,101 games. I added price tiers, language and platform groups, and a review total, and split genres and tags into separate tables. Steam does not publish sales and gives owner counts only as wide ranges, so the dashboard uses reviews to measure attention. A \textit{hit} is a game with at least 500 reviews. The results are similar at 100 and 1,000, and users can change the threshold. Review counts are mostly missing for games released after early 2025, so hit rates use only the 89,012 games released from 2014 to 2024.
+
+\section{Backstory}
+
+Before 2017, games from independent developers usually needed a community vote (Steam Greenlight) to reach the store. Steam Direct replaced the vote with a \$100 fee per game \citep{valve_fee}. Releases grew from 5,720 in 2017 to 21,351 in 2025, but the number of games that found players did not keep up. The typical game released between 2014 and 2024 has 14 reviews, and the top 1\% of games hold 76\% of all reviews. A new game's chance of becoming a hit fell from 39\% in 2014 to 5\% in 2024. Since 2024, Valve has asked developers to disclose AI-generated content \citep{pcgamer2024}, and the share of releases that do so rose from 2\% in 2023 to 44\% in 2026. The story is that Steam is flooded with games, and the few that succeed have traits in common.
+
+\section{Target Audience Analysis}
+
+The main audience is \textbf{independent developers}, who decide on genre, platforms, languages, and price before they know whether anyone will play their game. Of the developers in the data, 78\% have released only one game, so they have no past results of their own to learn from. The second audience is \textbf{publishers and investors}, who need success rates by genre to choose which projects to fund. The third is \textbf{gamers and gaming journalists}, who want to know why the store feels crowded. None of these groups are statisticians, so the dashboard uses percentages, titles that state the finding, and a sidebar note that defines a hit.
+
+\section{Key Questions}
+
+\begin{enumerate}[nosep]
+    \item How fast is Steam growing, and how hard is it now to be noticed?
+    \item How concentrated is players' attention?
+    \item Which genres give a new game the best odds?
+    \item Do translation and support for more operating systems go with success?
+    \item What price gives a game the best chance?
+    \item Which kinds of games (player tags) break through most and least often?
+    \item How common are AI-assisted games, and how do players receive them?
+\end{enumerate}
+
+\begin{figure}[!tb]
+    \centering
+    \includegraphics[width=0.9\textwidth]{page1_flood.png}
+    \caption*{\textbf{Figure 1.} Tab 1, ``The flood'': four summary cards, releases per year, hit rate by release year, concentration of reviews, and hit rate by genre. The sidebar filters apply to every chart.}
+\end{figure}
+
+\section{Visualization Rationale}
+
+The dashboard has two story tabs and a data tab (Figures 1 and 2). Chart titles state the finding and update with the filters, and tooltips show exact counts. The dark theme borrows the Steam store's navy and blue, with red as the accent. Bright blue marks the strongest group in each chart and slate blue the rest, to draw attention to the answer \citep{knaflic2015}. Amber is used only for AI-disclosing games.
+
+\textbf{Summary cards and releases per year (column chart)} answer question 1. Columns show counts over time, and a dashed line marks Steam Direct in 2017. The 2026 column is lighter because the year was incomplete.
+
+\noindent\textbf{Hit rate by release year (line chart)} also answers question 1. One line makes the steady decline easy to follow.
+
+\noindent\textbf{Concentration of reviews (horizontal bar chart)} answers question 2. I chose four labeled bars over a Lorenz curve because they are easier for non-specialists to read. They show that the bottom half of games share 0.1\% of all reviews.
+
+\noindent\textbf{Hit rate by genre (sorted horizontal bars)} answers question 3. Long genre names fit better on horizontal bars, and a dashed line marks the 9.8\% average. Massively multiplayer games (20\%) and RPGs (14\%) lead. Casual games have the lowest rate (6\%), although Casual's share of new releases has grown the most since 2016.
+
+\begin{figure}[!tbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{page2_breaks_through.png}
+    \caption*{\textbf{Figure 2.} Tab 2, ``What breaks through'': hit rate by languages, platforms, and price; player tags above and below average; and AI disclosure.}
+\end{figure}
+
+\noindent\textbf{Languages, platforms, and price (three column charts)} answer questions 4 and 5. They sit side by side with the same reference line. Games in 8 to 15 languages are hits 7.6 times as often as single-language games, and games on Windows, Mac, and Linux 2.1 times as often as Windows-only games. Games priced \$15--30 have the highest hit rate (27\%) and games under \$5 the lowest (7\%).
+
+\noindent\textbf{Player tags (diverging bar chart)} answers question 6. Bars extend left or right from the average on a log scale, so ``twice as often'' and ``half as often'' have the same length. Tags for multiplayer and replayable games, such as Moddable and Online Co-Op, are three to four times above average. Puzzle formats such as Match 3 and Solitaire are far below. Adult-content tags are excluded.
+
+\noindent\textbf{AI disclosure (column chart and bar pair)} answers question 7. The columns show the yearly share of releases that disclose AI. The bars compare 2024 releases, the only year with both the disclosure rule and complete review data. AI-disclosing games became hits about half as often (2.9\% against 5.6\%).
+
+\noindent\textbf{The data tab} documents the source, cleaning, and definitions, and lists the most-reviewed games in the current selection, so users can check the charts against games they know.
+
+
+
+\section{Limitations and Conclusion}
+
+Reviews stand in for sales, and delisted games are missing. The release date is the full-release date, so games that spent years in Early Access appear late. The patterns are associations, not causes. Larger studios translate, port, and charge more all at once, so a solo developer who adds languages should not expect a sevenfold gain. Still, the results point developers toward planning for reach (more languages, more platforms, and multiplayer) and away from the crowded casual market under \$5, and they give publishers success rates by genre.
+
+\begingroup
+\singlespacing
+{\small
+\setlength{\bibsep}{3pt}
+\begin{thebibliography}{9}
+
+\bibitem[Fronkon Games(2026)]{fronkon2026}
+Fronkon Games. (2026).
+\textit{Steam games dataset} [Data set].
+Kaggle.
+\url{https://www.kaggle.com/datasets/fronkongames/steam-games-dataset}
+
+\bibitem[Knaflic(2015)]{knaflic2015}
+Knaflic, C. N. (2015).
+\textit{Storytelling with data: A data visualization guide for business professionals}.
+Wiley.
+
+\bibitem[PC Gamer(2024)]{pcgamer2024}
+PC Gamer. (2024, January 10).
+\textit{Valve updates its Steam policy on AI so it can ``release the vast majority of games that use it''}.
+\url{https://www.pcgamer.com/valve-updates-its-steam-policy-on-ai-so-it-can-release-the-vast-majority-of-games-that-use-it}
+
+\bibitem[Valve(n.d.)]{valve_fee}
+Valve. (n.d.).
+\textit{Steam Direct fee}. Steamworks Documentation.
+\url{https://partner.steamgames.com/doc/gettingstarted/appfee}
+
+\end{thebibliography}
+}
+\endgroup
+
+\end{document}
