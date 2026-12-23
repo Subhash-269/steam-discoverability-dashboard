@@ -2,6 +2,8 @@
 
 An interactive R Shiny dashboard on **145,101 Steam games (2006–2026)**. It asks one question: when more than 20,000 games come out on Steam each year, which ones actually find players?
 
+**[Open the live dashboard →](https://neelraj.shinyapps.io/steam-discoverability-dashboard/)** (free hosting: the app may take 10–20 seconds to wake up)
+
 ![The flood tab: releases per year, hit rate by year, concentration of reviews, hit rate by genre](docs/screenshots/page1_flood.png)
 
 ## Key findings

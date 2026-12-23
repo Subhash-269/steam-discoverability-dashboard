@@ -1,6 +1,6 @@
 // Slide deck for "Lost in the Flood: Who Gets Noticed on Steam?"
 // Steam store look (dark navy, Steam blue) with red as the accent.
-// Run from this folder:  npm install && node build_deck.js   (DASH_URL=<link> adds the live-dashboard chip)
+// Run from this folder:  npm install && node build_deck.js   (DASH_URL sets the live-dashboard link on the last slide; empty hides it)
 const path = require("path");
 const pptxgen = require("pptxgenjs");
 const { applyTheme } = require("./theme.js");
@@ -8,7 +8,7 @@ const D = require("./deck_data.json");
 
 const OUT = process.env.DECK_OUT || path.join(__dirname, "..", "docs", "deck.pptx");
 const SHOT = path.join(__dirname, "..", "docs", "screenshots", "page1_flood.png");
-const DASH_URL = process.env.DASH_URL || "";
+const DASH_URL = process.env.DASH_URL ?? "neelraj.shinyapps.io/steam-discoverability-dashboard";
 // Steam logo from Wikimedia Commons
 const LOGO_STEAM = path.join(__dirname, "logos", "steam.png");
 
@@ -380,13 +380,13 @@ const colorsFor = (vals, best, base = X.accent3, hi = X.accent1) => vals.map((v)
   SLIDES.push(s);
   s.addText("THANK YOU", { placeholder: "title" });
   s.addText(DASH_URL ? "Explore the dashboard yourself" : "Who gets noticed on Steam?", { placeholder: "body" });
-  if (DASH_URL) chip(s, DASH_URL.toUpperCase(), MX, 4.9, { w: 4.6, fill: X.accent1, color: X.dk1 });
+  if (DASH_URL) chip(s, DASH_URL, MX, 4.9, { w: 7.2, size: 14, fill: X.accent1, color: X.dk1 });
   s.addText([
     { text: "Venkat Neelraj Nitta", options: { bold: true, color: X.lt1, breakLine: true } },
     { text: "Data: Steam Games Dataset, Fronkon Games (Kaggle)", options: { color: X.lt2 } },
   ], { x: MX, y: 6.0, w: 8, h: 0.8, fontSize: 16, margin: 0, valign: "top", isTextBox: true, objectName: "close_author" });
   logos(s);
-  s.addNotes("To sum up: Steam is flooded, the odds of being noticed have fallen from thirty-nine to five percent, and the games that break through are built to reach more players. Thank you.");
+  s.addNotes("To sum up: Steam is flooded, the odds of being noticed have fallen from thirty-nine to five percent, and the games that break through are built to reach more players. The dashboard is online if you'd like to explore it. Thank you.");
 }
 
 SLIDES.forEach((s, i) => timeline(s, i + 1, SLIDES.length));

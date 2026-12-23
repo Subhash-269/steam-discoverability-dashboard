@@ -38,7 +38,11 @@ blue <- "#66C0F4"; blue_light <- "#3D6C8D"; orange <- "#E8A33D"; red <- "#F0475C
 accent_red <- "#C8102E"
 page_bg <- "#1B2838"; card_bg <- "#213649"; deep <- "#171A21"; line_col <- "#2A475E"
 ink <- "#FFFFFF"; ink2 <- "#C7D5E0"; muted <- "#8F98A0"; grid_col <- "#2E4A63"
-FONT <- "Segoe UI"
+# Chart font: Segoe UI on Windows; servers without it (e.g. shinyapps.io, Linux) get the first one installed
+FONT <- local({
+  have <- unique(systemfonts::system_fonts()$family)
+  c(intersect(c("Segoe UI", "Liberation Sans", "DejaVu Sans", "Arial"), have), "sans")[1]
+})
 
 theme_dash <- function(base = 12, flip = FALSE) {
   t <- theme_minimal(base_size = base, base_family = FONT) +
@@ -161,6 +165,8 @@ ui <- page_navbar(
     #top_table th{color:#fff;border-bottom-color:#66C0F4}
     .table{--bs-table-striped-bg:rgba(102,192,244,.06);--bs-table-hover-bg:rgba(102,192,244,.12);--bs-table-color:#C7D5E0;--bs-table-striped-color:#C7D5E0;--bs-table-hover-color:#fff}
     .about h1,.about h2,.about strong{color:#fff}
+    /* chart text: the server's font may not exist in the viewer's browser, so name a stack */
+    svg.ggiraph-svg text{font-family:'Segoe UI','Helvetica Neue',Arial,'DejaVu Sans',sans-serif !important}
   ")),
   sidebar = sidebar(
     width = 270,
